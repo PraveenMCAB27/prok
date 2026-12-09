@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopEasy | E-Commerce HTML5 Structure</title>
+  <style>
+    :root { --bg:#f6f7f9; --card:#fff; --text:#1c2430; --muted:#6b7686; --accent:#2459d6; --line:#e2e6ec; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#14181f; --card:#1d232d; --text:#e8ecf2; --muted:#93a0b2; --accent:#6d9bff; --line:#2e3643; }
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.5; }
+    header, main, footer { max-width:960px; margin:0 auto; padding:16px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid var(--line); }
+    nav ul { list-style:none; display:flex; gap:16px; margin:0; padding:0; }
+    a { color:var(--accent); text-decoration:none; }
+    section { margin:32px 0; }
+    .hero { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:32px; text-align:center; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; }
+    article { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; text-align:center; }
+    article .pic { font-size:3rem; }
+    .price { font-weight:700; }
+    button { background:var(--accent); color:#fff; border:0; border-radius:6px; padding:8px 14px; cursor:pointer; }
+    .scroll { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; background:var(--card); }
+    th, td { padding:10px; border-bottom:1px solid var(--line); text-align:left; }
+    form { display:grid; gap:12px; max-width:420px; }
+    input, select, textarea { padding:10px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--text); font:inherit; }
+    footer { border-top:1px solid var(--line); color:var(--muted); text-align:center; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. HEADER: logo + navigation -->
+  <header>
+    <h1>🛍️ ShopEasy</h1>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#cart">Cart</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 2. MAIN: page oda mukkiya content -->
+  <main>
+
+    <!-- Hero / banner -->
+    <section id="home" class="hero">
+      <h2>Big Winter Sale</h2>
+      <p>Up to 40% off on selected items.</p>
+      <a href="#products"><button type="button">Shop now</button></a>
+    </section>
+
+    <!-- Products: ovvoru product oru article -->
+    <section id="products">
+      <h2>Featured Products</h2>
+      <div class="grid">
+        <article>
+          <div class="pic" role="img" aria-label="Headphones">🎧</div>
+          <h3>Headphones</h3>
+          <p>Wireless, 20 hours battery.</p>
+          <p class="price">₹1,999</p>
+          <button type="button">Add to cart</button>
+        </article>
+        <article>
+          <div class="pic" role="img" aria-label="Watch">⌚</div>
+          <h3>Smart Watch</h3>
+          <p>Heart rate and steps tracking.</p>
+          <p class="price">₹2,499</p>
+          <button type="button">Add to cart</button>
+        </article>
+        <article>
+          <div class="pic" role="img" aria-label="Backpack">🎒</div>
+          <h3>Backpack</h3>
+          <p>Water resistant, 25 litres.</p>
+          <p class="price">₹899</p>
+          <button type="button">Add to cart</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cart: table use panni -->
+    <section id="cart">
+      <h2>Your Cart</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Qty</th><th>Price</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Headphones</td><td>1</td><td>₹1,999</td></tr>
+            <tr><td>Backpack</td><td>2</td><td>₹1,798</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th colspan="2">Total</th><th>₹3,797</th></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p><button type="button">Checkout</button></p>
+    </section>
+
+    <!-- Contact form -->
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form action="#" method="post">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic">
+          <option>Order help</option>
+          <option>Returns</option>
+          <option>Other</option>
+        </select>
+
+        <label for="msg">Message</label>
+        <textarea id="msg" name="msg" rows="4"></textarea>
+
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- 3. FOOTER -->
+  <footer>
+    <p>© 2026 ShopEasy. All rights reserved.</p>
+    <address>support@shopeasy.example</address>
+  </footer>
+
+</body>
+</html>
